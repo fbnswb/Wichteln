@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Familien-Wichteln ✨ Festliche Auslosung</title>
+  <!-- Link-Vorschau (WhatsApp/SMS) soll keine Namen verraten -->
+  <meta name="description" content="Geheime Wichtel-Auslosung für die ganze Familie." />
+  <meta property="og:title" content="Familien-Wichteln 🎁" />
+  <meta property="og:description" content="Dein geheimes Wichtellos wartet auf dich. Psst!" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display für festliche Überschriften & Inter für optimale Lesbarkeit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            pine: {
+              800: '#1B4332',
+              900: '#112A20',
+              950: '#0A1A13',
+            },
+            wine: {
+              600: '#9B2226',
+              700: '#78171B',
+              800: '#590D10',
+            },
+            gold: {
+              400: '#E9C46A',
+              500: '#D4A373',
+              600: '#B5835A',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F3EA',
+              200: '#EFE7D6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Dezente Schneeflocken- und Funkel-Animationen */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(5deg); }
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(105vh) translateX(20px); opacity: 0; }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #D4A373;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      animation: snowfall linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake { display: none; }
+      .animate-float { animation: none; }
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4A373;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-pine-950 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-wine-600 selection:text-white">
+
+  <!-- Dekorativer Hintergrund (Schneeflocken/Sterne) -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Haupt-Container -->
+  <div class="relative z-10 max-w-3xl w-full mx-auto px-4 py-8 sm:py-12 flex-grow">
+
+    <!-- Header -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-pine-900 text-gold-400 shadow-lg mb-4 animate-float border-2 border-gold-400/40">
+        <!-- Geschenk-Icon SVG -->
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+        </svg>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-pine-900 tracking-tight">
+        Familien-Wichteln
+      </h1>
+      <p class="mt-2 text-pine-800/80 text-sm sm:text-base max-w-lg mx-auto">
+        Gemeinsam Freude schenken – einfach, geheim und ohne verräterische Zettelchen.
+      </p>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ANSICHT 0: EMPFÄNGER-MODUS (Wenn ein geheimer Link geöffnet wird)     -->
+    <!-- ===================================================================== -->
+    <section id="view-link-receiver" class="hidden">
+      <div class="bg-white rounded-3xl shadow-xl border border-gold-500/30 p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pine-800 via-wine-600 to-gold-500"></div>
+
+        <span class="inline-block px-3 py-1 rounded-full bg-cream-100 text-wine-700 text-xs font-semibold tracking-wider uppercase mb-4">
+          Streng Geheime Wichtel-Post
+        </span>
+
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900 mb-2">
+          Hallo <span id="receiver-giver-name" class="text-wine-600">...</span>!
+        </h2>
+        <p class="text-pine-800/80 text-sm sm:text-base mb-8">
+          Stelle sicher, dass niemand sonst auf deinen Bildschirm schaut, bevor du dein Wichtellos öffnest.
+        </p>
+
+        <!-- Verdeckte Karte -->
+        <div id="receiver-hidden-box" class="bg-pine-900 text-cream-50 rounded-2xl p-8 mb-6 shadow-inner border border-gold-400/30">
+          <div class="text-4xl mb-3">🎁</div>
+          <p class="text-cream-100/90 text-sm mb-6">Dein Wichtelpartner wartet schon...</p>
+          <button onclick="revealReceiverTarget()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-wine-600 hover:bg-wine-700 active:scale-[0.98] text-white font-semibold shadow-lg transition-all cursor-pointer">
+            ✨ Wichtellos jetzt aufdecken
+          </button>
+        </div>
+
+        <!-- Aufgedeckte Karte -->
+        <div id="receiver-revealed-box" class="hidden bg-gradient-to-br from-pine-900 to-pine-800 text-cream-50 rounded-2xl p-8 mb-6 shadow-xl border-2 border-gold-400">
+          <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold mb-2">Du beschenkst in diesem Jahr:</p>
+          <div id="receiver-target-name" class="font-serif text-3xl sm:text-5xl font-bold text-white my-4 drop-shadow">
+            Name
+          </div>
+          <div id="receiver-meta-info" class="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-cream-100">
+            <!-- Budget & Datum werden hier eingefügt -->
+          </div>
+        </div>
+
+        <button onclick="exitReceiverMode()" class="text-xs text-pine-800/60 hover:text-pine-900 underline mt-2 cursor-pointer">
+          Eigene Wichtel-Auslosung starten
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ANSICHT 1: EINRICHTUNG (Teilnehmer, Ausschlüsse, Details, Modus)      -->
+    <!-- ===================================================================== -->
+    <main id="view-setup" class="space-y-6">
+
+      <!-- Schritt 1: Teilnehmer hinzufügen -->
+      <section class="bg-white rounded-3xl shadow-md border border-cream-200 p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-pine-900 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-400 font-sans text-sm flex items-center justify-center font-bold">1</span>
+            Teilnehmer eintragen
+          </h2>
+          <span id="participant-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-cream-100 text-pine-800">
+            0 Personen
+          </span>
+        </div>
+
+        <p class="text-sm text-pine-800/75 mb-4">
+          Füge alle Familienmitglieder hinzu, die mitwichteln (mindestens 3 Personen).
+        </p>
+
+        <!-- Eingabeformular -->
+        <div class="flex gap-2 sm:gap-3 mb-5">
+          <input
+            type="text"
+            id="participant-input"
+            placeholder="Name eingeben (z.B. Oma Helga, Lukas...)"
+            maxlength="32"
+            class="flex-grow px-4 py-3 rounded-xl bg-cream-50 border border-cream-200 focus:border-pine-800 focus:ring-2 focus:ring-pine-800/20 outline-none text-pine-950 placeholder:text-pine-800/40 transition"
+          />
+          <button
+            type="button"
+            onclick="addParticipant()"
+            class="px-5 py-3 rounded-xl bg-pine-900 hover:bg-pine-800 active:scale-[0.98] text-white font-medium shadow-sm transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+          >
+            <span>+</span>
+            <span class="hidden sm:inline">Hinzufügen</span>
+          </button>
+        </div>
+
+        <!-- Teilnehmer-Chips -->
+        <div id="participants-list" class="flex flex-wrap gap-2.5 min-h-[44px]">
+          <!-- Dynamisch befüllt -->
+        </div>
+      </section>
+
+      <!-- Schritt 2: Optionale Ausschlussregeln -->
+      <section class="bg-white rounded-3xl shadow-md border border-cream-200 p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-pine-900 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-400 font-sans text-sm flex items-center justify-center font-bold">2</span>
+            Ausschlussregeln
+            <span class="text-xs font-sans font-normal text-pine-800/60 bg-cream-100 px-2.5 py-0.5 rounded-full">Optional</span>
+          </h2>
+        </div>
+        <p class="text-sm text-pine-800/75 mb-4">
+          Wer soll sich nicht gegenseitig ziehen? (z. B. Ehepartner oder Geschwister).
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center mb-4">
+          <select id="excl-person-a" class="sm:col-span-4 px-3.5 py-3 rounded-xl bg-cream-50 border border-cream-200 text-sm text-pine-950 outline-none focus:border-pine-800">
+            <option value="">Person A wählen...</option>
+          </select>
+          <div class="sm:col-span-1 text-center text-pine-800/60 font-medium text-xs sm:text-sm">↔</div>
+          <select id="excl-person-b" class="sm:col-span-4 px-3.5 py-3 rounded-xl bg-cream-50 border border-cream-200 text-sm text-pine-950 outline-none focus:border-pine-800">
+            <option value="">Person B wählen...</option>
+          </select>
+          <button
+            type="button"
+            onclick="addExclusion()"
+            class="sm:col-span-3 px-4 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-pine-900 font-medium text-sm transition cursor-pointer"
+          >
+            Regel speichern
+          </button>
+        </div>
+
+        <!-- Liste der aktiven Ausschlüsse -->
+        <div id="exclusions-list" class="space-y-2">
+          <!-- Dynamisch befüllt -->
+        </div>
+      </section>
+
+      <!-- Schritt 3: Rahmenbedingungen (Budget & Datum) -->
+      <section class="bg-white rounded-3xl shadow-md border border-cream-200 p-6 sm:p-8">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-pine-900 flex items-center gap-2.5 mb-2">
+          <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-400 font-sans text-sm flex items-center justify-center font-bold">3</span>
+          Rahmen &amp; Bescherung
+          <span class="text-xs font-sans font-normal text-pine-800/60 bg-cream-100 px-2.5 py-0.5 rounded-full">Optional</span>
+        </h2>
+        <p class="text-sm text-pine-800/75 mb-4">
+          Diese Infos werden allen Teilnehmern bei der Aufdeckung angezeigt.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="budget-input" class="block text-xs font-semibold uppercase tracking-wider text-pine-800/70 mb-1.5">
+              Budget-Richtwert
+            </label>
+            <input
+              type="text"
+              id="budget-input"
+              placeholder="z.B. ca. 20 €"
+              maxlength="60"
+              class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-200 focus:border-pine-800 outline-none text-sm"
+            />
+          </div>
+          <div>
+            <label for="date-input" class="block text-xs font-semibold uppercase tracking-wider text-pine-800/70 mb-1.5">
+              Datum / Anlass der Bescherung
+            </label>
+            <input
+              type="text"
+              id="date-input"
+              placeholder="z.B. Heiligabend, 24.12. um 18 Uhr"
+              maxlength="80"
+              class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-200 focus:border-pine-800 outline-none text-sm"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Schritt 4: Auslosungs-Modus wählen & Starten -->
+      <section class="bg-white rounded-3xl shadow-md border border-cream-200 p-6 sm:p-8">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-pine-900 flex items-center gap-2.5 mb-4">
+          <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-400 font-sans text-sm flex items-center justify-center font-bold">4</span>
+          Wie wollt ihr ziehen?
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <!-- Modus A -->
+          <label class="relative flex flex-col p-5 rounded-2xl border-2 cursor-pointer transition-all has-[:checked]:border-wine-600 has-[:checked]:bg-wine-600/5 border-cream-200 hover:border-gold-500">
+            <input type="radio" name="draw-mode" value="device" checked class="sr-only" />
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">📱</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-pine-900 text-gold-400">Vor Ort</span>
+            </div>
+            <span class="font-bold text-pine-900 mb-1">Auf einem Gerät nacheinander</span>
+            <span class="text-xs text-pine-800/75 leading-relaxed">
+              Ideal, wenn ihr zusammensitzt: Jeder wählt seinen Namen, deckt sein Los geheim auf und gibt das Gerät weiter.
+            </span>
+          </label>
+
+          <!-- Modus B -->
+          <label class="relative flex flex-col p-5 rounded-2xl border-2 cursor-pointer transition-all has-[:checked]:border-wine-600 has-[:checked]:bg-wine-600/5 border-cream-200 hover:border-gold-500">
+            <input type="radio" name="draw-mode" value="links" class="sr-only" />
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">💌</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-wine-600 text-white">Aus der Ferne</span>
+            </div>
+            <span class="font-bold text-pine-900 mb-1">Geheime Nachrichten &amp; Links</span>
+            <span class="text-xs text-pine-800/75 leading-relaxed">
+              Kopiere für jedes Familienmitglied eine fertige WhatsApp/SMS-Nachricht mit persönlichem Geheim-Link.
+            </span>
+          </label>
+        </div>
+
+        <!-- Fehlermeldungs-Box (ersetzt alert) -->
+        <div id="setup-error-box" class="hidden mb-4 p-4 rounded-xl bg-wine-600/10 border border-wine-600/30 text-wine-800 text-sm font-medium flex items-center gap-2.5" role="alert">
+          <span>⚠️</span>
+          <span id="setup-error-text"></span>
+        </div>
+
+        <button
+          type="button"
+          onclick="startDraw()"
+          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-wine-600 to-wine-700 hover:from-wine-700 hover:to-wine-800 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-wine-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>✨ Wichtel jetzt auslosen</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ANSICHT 2A: MODUS A - AUF EINEM GERÄT NACHEINANDER ZIEHEN             -->
+    <!-- ===================================================================== -->
+    <section id="view-mode-device" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-gold-500/30 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-cream-200">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-wine-600">Gerät weitergeben</span>
+            <h2 class="font-serif text-2xl font-bold text-pine-900">Wer ist gerade dran?</h2>
+          </div>
+          <span id="device-progress-badge" class="px-3 py-1 rounded-full bg-cream-100 text-pine-900 text-xs font-semibold">
+            0 / 0 gezogen
+          </span>
+        </div>
+
+        <!-- Schritt A1: Person auswählen -->
+        <div id="device-select-panel">
+          <p class="text-sm text-pine-800/80 mb-5">
+            Tippe auf <strong>deinen eigenen Namen</strong>, um deinen geheimen Wichtelpartner zu erfahren:
+          </p>
+          <div id="device-person-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Buttons für jeden Teilnehmer -->
+          </div>
+        </div>
+
+        <!-- Schritt A2: Sicherheitsabfrage ("Bist du wirklich X?") -->
+        <div id="device-confirm-panel" class="hidden text-center py-6">
+          <div class="w-16 h-16 rounded-full bg-cream-100 text-3xl flex items-center justify-center mx-auto mb-4">
+            🤫
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-pine-900 mb-2">
+            Bist du wirklich <span id="device-confirm-name" class="text-wine-600">Name</span>?
+          </h3>
+          <p class="text-sm text-pine-800/75 max-w-md mx-auto mb-6">
+            Achte darauf, dass niemand sonst gerade auf das Display schaut!
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-3">
+            <button onclick="cancelDeviceSelection()" class="px-6 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-pine-900 font-medium transition cursor-pointer">
+              Zurück zur Auswahl
+            </button>
+            <button onclick="revealDeviceResult()" class="px-6 py-3 rounded-xl bg-wine-600 hover:bg-wine-700 text-white font-semibold shadow-md transition cursor-pointer">
+              Ja, mein Los aufdecken ✨
+            </button>
+          </div>
+        </div>
+
+        <!-- Schritt A3: Geheimes Ergebnis anzeigen -->
+        <div id="device-result-panel" class="hidden text-center">
+          <div class="bg-gradient-to-br from-pine-900 to-pine-800 text-cream-50 rounded-2xl p-6 sm:p-8 mb-6 shadow-xl border-2 border-gold-400">
+            <p class="text-gold-400 text-xs uppercase tracking-widest font-semibold mb-1">
+              Geheimes Wichtellos für <span id="device-result-giver"></span>
+            </p>
+            <p class="text-cream-100/80 text-sm mb-3">Du beschenkst:</p>
+            <div id="device-result-target" class="font-serif text-3xl sm:text-5xl font-bold text-white my-3">
+              Zielperson
+            </div>
+            <div id="device-result-meta" class="mt-5 pt-4 border-t border-white/15 flex flex-wrap justify-center gap-4 text-xs sm:text-sm text-cream-100/90">
+              <!-- Budget & Datum -->
+            </div>
+          </div>
+
+          <button onclick="hideAndNextDevice()" class="w-full py-4 px-6 rounded-2xl bg-pine-900 hover:bg-pine-800 text-white font-bold shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>🙈 Verbergen &amp; Gerät weitergeben</span>
+          </button>
+        </div>
+
+        <!-- Schritt A4: Alle haben gezogen -->
+        <div id="device-finished-panel" class="hidden text-center py-6">
+          <div class="text-5xl mb-4">🎄</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900 mb-2">
+            Alle Wichtel sind gezogen!
+          </h3>
+          <p class="text-sm text-pine-800/80 max-w-md mx-auto mb-6">
+            Jedes Familienmitglied kennt jetzt seinen geheimen Wichtelpartner. Viel Freude beim Aussuchen und Verpacken der Geschenke!
+          </p>
+          <button onclick="resetToSetup()" class="px-6 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-pine-900 text-sm font-semibold transition cursor-pointer">
+            Neue Auslosung starten
+          </button>
+        </div>
+      </div>
+
+      <!-- Zurück-Link -->
+      <div class="text-center">
+        <button onclick="resetToSetup()" class="text-xs text-pine-800/60 hover:text-pine-900 underline cursor-pointer">
+          ← Auslosung abbrechen und Einstellungen ändern
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ANSICHT 2B: MODUS B - GEHEIME LINKS & NACHRICHTEN KOPIEREN            -->
+    <!-- ===================================================================== -->
+    <section id="view-mode-links" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-gold-500/30 p-6 sm:p-8">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-pine-900 text-gold-400 text-xs font-semibold mb-2">
+            Geheim – auch für dich!
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900">
+            Geheime Wichtel-Post verschicken
+          </h2>
+          <p class="text-sm text-pine-800/80 mt-1">
+            Die Namen der gezogenen Personen werden nirgends im Klartext angezeigt – so bleibt die Überraschung auch für dich gewahrt!
+          </p>
+          <p class="text-xs text-pine-800/60 mt-2">
+            Hinweis: Die Links sind verschleiert, nicht verschlüsselt. Wer es darauf anlegt, könnte einen fremden Link entschlüsseln – also einfach nicht schummeln. 😉
+          </p>
+        </div>
+
+        <!-- Warnhinweis, falls die Datei lokal (file://) geöffnet wurde -->
+        <div id="local-file-warning" class="hidden mb-6 p-4 rounded-2xl bg-gold-400/20 border border-gold-500/40 text-pine-950 text-xs sm:text-sm space-y-1.5">
+          <div class="font-bold flex items-center gap-1.5 text-wine-700">
+            <span>🔒</span> Hinweis zur lokalen Datei:
+          </div>
+          <p class="text-pine-800/90 leading-relaxed">
+            Da du diese Seite gerade lokal geöffnet hast, wird ein geheimer <strong>Wichtel-Code</strong> in die Nachricht kopiert. Wenn deine Familie diese HTML-Datei öffnet, kann sie den Code dort einfügen und aufdecken – ohne dass du vorher etwas siehst! (Sobald die Website online liegt, wird automatisch ein direkter Klick-Link verschickt.)
+          </p>
+        </div>
+
+        <!-- Karten für jeden Teilnehmer -->
+        <div id="links-cards-container" class="space-y-3">
+          <!-- Dynamisch befüllt -->
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-pine-800/70">
+            🤫 Tipp: Schau beim Einfügen in WhatsApp/SMS einfach kurz weg, falls eine Link-Vorschau geladen wird (die Vorschau zeigt aber ohnehin keine Namen an!).
+          </p>
+          <button onclick="resetToSetup()" class="px-5 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-pine-900 text-xs font-semibold shrink-0 transition cursor-pointer">
+            Neue Auslosung
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ANSICHT 3: GEHEIM-CODE EINGEBEN (Falls lokal ohne Web-Link genutzt)   -->
+    <!-- ===================================================================== -->
+    <section id="view-code-decoder" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-gold-500/30 p-6 sm:p-10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-cream-100 text-wine-700 text-xs font-semibold tracking-wider uppercase mb-3">
+          Geheim-Code einlösen
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900 mb-2">
+          Dein persönliches Wichtellos
+        </h2>
+        <p class="text-sm text-pine-800/75 max-w-md mx-auto mb-6">
+          Füge hier den geheimen Wichtel-Code ein, den du per Nachricht erhalten hast:
+        </p>
+
+        <div class="max-w-md mx-auto space-y-4">
+          <input
+            type="text"
+            id="secret-code-input"
+            placeholder="Wichtel-Code hier einfügen..."
+            class="w-full px-4 py-3.5 rounded-xl bg-cream-50 border border-cream-200 focus:border-pine-800 outline-none text-center font-mono text-sm"
+          />
+          <div id="decoder-error" class="hidden text-xs text-wine-600 font-medium">
+            Ungültiger Code. Bitte kopiere den vollständigen Code aus der Nachricht.
+          </div>
+          <button
+            type="button"
+            onclick="decodeManualCode()"
+            class="w-full py-3.5 px-6 rounded-xl bg-wine-600 hover:bg-wine-700 text-white font-semibold shadow-md transition cursor-pointer"
+          >
+            ✨ Mein Wichtellos anzeigen
+          </button>
+        </div>
+
+        <button onclick="exitReceiverMode()" class="text-xs text-pine-800/60 hover:text-pine-900 underline mt-6 cursor-pointer">
+          ← Zurück zur Übersicht
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast-Benachrichtigung für Kopierbestätigungen -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4" role="status" aria-live="polite">
+    <div class="bg-pine-900 text-cream-50 px-5 py-3 rounded-full shadow-xl border border-gold-400/40 text-sm font-medium flex items-center gap-2">
+      <span class="text-gold-400">✓</span>
+      <span id="toast-message">In die Zwischenablage kopiert!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 text-center py-6 text-xs text-pine-800/60 space-y-2">
+    <div>Frohes Fest &amp; viel Spaß beim Wichteln 🎄✨</div>
+    <div>
+      <button type="button" onclick="openManualDecoder()" class="underline hover:text-pine-900 cursor-pointer">
+        Du hast einen geheimen Wichtel-Code erhalten? Hier einlösen
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIK                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // --- Anwendungszustand ---
+    let participants = ['Mama', 'Papa', 'Lisa', 'Lukas']; // Sinnvolle Startbeispiele für schnelles Testen
+    let exclusions = []; // Array aus [personA, personB]
+    let assignments = {}; // Map: { GeberName: EmpfängerName }
+    let revealedOnDevice = new Set(); // Für Modus A: Wer hat schon gezogen?
+    let currentDeviceCandidate = null;
+    let copiedStatus = new Set(); // Für Modus B: Für wen wurde schon kopiert?
+
+    // --- Initialisierung beim Laden ---
+    window.addEventListener('DOMContentLoaded', () => {
+      createSnowflakes();
+      checkUrlForSecretPayload();
+      renderParticipants();
+      renderExclusions();
+
+      // Enter-Taste im Teilnehmer-Input unterstützen
+      const input = document.getElementById('participant-input');
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addParticipant();
+        }
+      });
+
+      // Enter-Taste im Code-Feld unterstützen
+      document.getElementById('secret-code-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          decodeManualCode();
+        }
+      });
+    });
+
+    // Falls jemand einen zweiten Link im selben Tab öffnet
+    window.addEventListener('hashchange', checkUrlForSecretPayload);
+
+    // --- Dekorative Schneeflocken/Sterne erzeugen ---
+    function createSnowflakes() {
+      const container = document.getElementById('snow-container');
+      const symbols = ['❄', '✦', '•', '✧'];
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'snowflake';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.fontSize = `${10 + Math.random() * 14}px`;
+        el.style.animationDuration = `${12 + Math.random() * 18}s`;
+        el.style.animationDelay = `${-Math.random() * 20}s`;
+        container.appendChild(el);
+      }
+    }
+
+    // --- Teilnehmer-Verwaltung ---
+    function addParticipant() {
+      const input = document.getElementById('participant-input');
+      const rawName = input.value.trim().replace(/\s+/g, ' ');
+      hideError();
+
+      if (!rawName) return;
+
+      // Doppelte Namen verhindern (Groß-/Kleinschreibung ignorieren)
+      const exists = participants.some(p => p.toLowerCase() === rawName.toLowerCase());
+      if (exists) {
+        showError(`„${rawName}“ steht bereits auf der Teilnehmerliste.`);
+        return;
+      }
+
+      participants.push(rawName);
+      input.value = '';
+      input.focus();
+      renderParticipants();
+      renderExclusions();
+    }
+
+    function removeParticipant(name) {
+      participants = participants.filter(p => p !== name);
+      // Zugehörige Ausschlussregeln ebenfalls bereinigen
+      exclusions = exclusions.filter(([a, b]) => a !== name && b !== name);
+      hideError();
+      renderParticipants();
+      renderExclusions();
+    }
+
+    function renderParticipants() {
+      const listEl = document.getElementById('participants-list');
+      const badgeEl = document.getElementById('participant-count-badge');
+      badgeEl.textContent = `${participants.length} ${participants.length === 1 ? 'Person' : 'Personen'}`;
+
+      if (participants.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-pine-800/50 italic py-2">Noch keine Teilnehmer eingetragen.</p>`;
+      } else {
+        listEl.innerHTML = participants.map(name => `
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream-100 border border-cream-200 text-pine-900 text-sm font-medium shadow-2xs">
+            <span>${escapeHtml(name)}</span>
+            <button
+              type="button"
+              onclick="removeParticipant('${escapeAttrJs(name)}')"
+              aria-label="${escapeHtml(name)} entfernen"
+              class="w-5 h-5 rounded-full bg-pine-900/10 hover:bg-wine-600 hover:text-white text-pine-900 flex items-center justify-center text-xs transition cursor-pointer"
+            >
+              ✕
+            </button>
+          </span>
+        `).join('');
+      }
+
+      updateExclusionDropdowns();
+    }
+
+    // --- Ausschlussregeln-Verwaltung ---
+    function updateExclusionDropdowns() {
+      const selA = document.getElementById('excl-person-a');
+      const selB = document.getElementById('excl-person-b');
+      const valA = selA.value;
+      const valB = selB.value;
+
+      const optionsHtml = participants.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      selA.innerHTML = `<option value="">Person A wählen...</option>` + optionsHtml;
+      selB.innerHTML = `<option value="">Person B wählen...</option>` + optionsHtml;
+
+      if (participants.includes(valA)) selA.value = valA;
+      if (participants.includes(valB)) selB.value = valB;
+    }
+
+    function addExclusion() {
+      const personA = document.getElementById('excl-person-a').value;
+      const personB = document.getElementById('excl-person-b').value;
+      hideError();
+
+      if (!personA || !personB) {
+        showError('Bitte wähle zwei Personen für die Ausschlussregel aus.');
+        return;
+      }
+      if (personA === personB) {
+        showError('Eine Person zieht sich ohnehin niemals selbst.');
+        return;
+      }
+
+      // Prüfen, ob Regel schon existiert
+      const alreadyExists = exclusions.some(([a, b]) =>
+        (a === personA && b === personB) || (a === personB && b === personA)
+      );
+      if (alreadyExists) {
+        showError('Diese Ausschlussregel existiert bereits.');
+        return;
+      }
+
+      exclusions.push([personA, personB]);
+      document.getElementById('excl-person-a').value = '';
+      document.getElementById('excl-person-b').value = '';
+      renderExclusions();
+    }
+
+    function removeExclusion(index) {
+      exclusions.splice(index, 1);
+      hideError();
+      renderExclusions();
+    }
+
+    function renderExclusions() {
+      const container = document.getElementById('exclusions-list');
+      if (exclusions.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = exclusions.map(([a, b], idx) => `
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+          <span class="text-pine-900">
+            <strong>${escapeHtml(a)}</strong> <span class="text-wine-600 mx-1.5">✕</span> <strong>${escapeHtml(b)}</strong>
+            <span class="text-xs text-pine-800/60 ml-2">(ziehen sich nicht)</span>
+          </span>
+          <button
+            type="button"
+            onclick="removeExclusion(${idx})"
+            class="text-xs text-pine-800/60 hover:text-wine-600 font-medium px-2 py-1 cursor-pointer"
+          >
+            Entfernen
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // --- Zufall: kryptografisch sicherer, unverzerrter Zufall ---
+    function randomInt(maxExclusive) {
+      // Gleichverteilte Zufallszahl in [0, maxExclusive) ohne Modulo-Verzerrung
+      const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+      const buf = new Uint32Array(1);
+      let x;
+      do {
+        crypto.getRandomValues(buf);
+        x = buf[0];
+      } while (x >= limit);
+      return x % maxExclusive;
+    }
+
+    function shuffle(array) {
+      // Fisher-Yates: jede Reihenfolge ist gleich wahrscheinlich
+      const a = [...array];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = randomInt(i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // --- Wichtel-Algorithmus ---
+    function isForbidden(giver, receiver) {
+      if (giver === receiver) return true;
+      return exclusions.some(([a, b]) =>
+        (a === giver && b === receiver) || (a === receiver && b === giver)
+      );
+    }
+
+    // Prüft per Backtracking, ob überhaupt eine gültige Zuordnung existiert
+    function hasValidAssignment() {
+      const n = participants.length;
+      const used = new Set();
+      function backtrack(index) {
+        if (index === n) return true;
+        const giver = participants[index];
+        for (const r of participants) {
+          if (used.has(r) || isForbidden(giver, r)) continue;
+          used.add(r);
+          if (backtrack(index + 1)) return true;
+          used.delete(r);
+        }
+        return false;
+      }
+      return backtrack(0);
+    }
+
+    function computeSecretSantaAssignments() {
+      const n = participants.length;
+      if (n < 3) {
+        return { error: 'Bitte trage mindestens 3 Teilnehmer ein, damit das Wichteln spannend bleibt!' };
+      }
+
+      if (!hasValidAssignment()) {
+        return {
+          error: 'Mit diesen Ausschlussregeln ist leider keine gültige Auslosung möglich. Bitte entferne eine Regel oder füge weitere Personen hinzu.'
+        };
+      }
+
+      // Zufällige Permutationen ziehen, bis eine alle Regeln erfüllt.
+      // So ist jede erlaubte Zuordnung exakt gleich wahrscheinlich (fair!).
+      const MAX_TRIES = 200000;
+      for (let attempt = 0; attempt < MAX_TRIES; attempt++) {
+        const receivers = shuffle(participants);
+        let ok = true;
+        for (let i = 0; i < n; i++) {
+          if (isForbidden(participants[i], receivers[i])) { ok = false; break; }
+        }
+        if (ok) {
+          const result = {};
+          participants.forEach((giver, i) => { result[giver] = receivers[i]; });
+          return { assignments: result };
+        }
+      }
+
+      // Sehr unwahrscheinlicher Fallback bei extrem vielen Regeln: zufälliges Backtracking
+      const givers = shuffle(participants);
+      const used = new Set();
+      const result = {};
+      function backtrack(index) {
+        if (index === n) return true;
+        const giver = givers[index];
+        for (const r of shuffle(participants)) {
+          if (used.has(r) || isForbidden(giver, r)) continue;
+          used.add(r);
+          result[giver] = r;
+          if (backtrack(index + 1)) return true;
+          used.delete(r);
+          delete result[giver];
+        }
+        return false;
+      }
+      backtrack(0);
+      return { assignments: result };
+    }
+
+    // --- Auslosung starten ---
+    function startDraw() {
+      hideError();
+      const outcome = computeSecretSantaAssignments();
+
+      if (outcome.error) {
+        showError(outcome.error);
+        return;
+      }
+
+      assignments = outcome.assignments;
+      const mode = document.querySelector('input[name="draw-mode"]:checked').value;
+
+      document.getElementById('view-setup').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (mode === 'device') {
+        initDeviceMode();
+      } else {
+        initLinksMode();
+      }
+    }
+
+    // =========================================================================
+    // MODUS A: AUF EINEM GERÄT NACHEINANDER ZIEHEN
+    // =========================================================================
+    function initDeviceMode() {
+      revealedOnDevice.clear();
+      currentDeviceCandidate = null;
+      document.getElementById('view-mode-device').classList.remove('hidden');
+      document.getElementById('device-select-panel').classList.remove('hidden');
+      document.getElementById('device-confirm-panel').classList.add('hidden');
+      document.getElementById('device-result-panel').classList.add('hidden');
+      document.getElementById('device-finished-panel').classList.add('hidden');
+      renderDeviceGrid();
+    }
+
+    function renderDeviceGrid() {
+      const grid = document.getElementById('device-person-grid');
+      const badge = document.getElementById('device-progress-badge');
+      badge.textContent = `${revealedOnDevice.size} / ${participants.length} gezogen`;
+
+      if (revealedOnDevice.size === participants.length) {
+        document.getElementById('device-select-panel').classList.add('hidden');
+        document.getElementById('device-finished-panel').classList.remove('hidden');
+        return;
+      }
+
+      grid.innerHTML = participants.map(name => {
+        const done = revealedOnDevice.has(name);
+        if (done) {
+          return `
+            <div class="p-4 rounded-2xl bg-cream-100/70 border border-cream-200 text-pine-800/50 flex items-center justify-between">
+              <span class="font-medium line-through">${escapeHtml(name)}</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-pine-900/10 text-pine-900">✓ Erledigt</span>
+            </div>
+          `;
+        }
+        return `
+          <button
+            type="button"
+            onclick="selectDevicePerson('${escapeAttrJs(name)}')"
+            class="p-4 rounded-2xl bg-cream-50 hover:bg-pine-900 hover:text-white border border-cream-200 hover:border-pine-900 text-pine-900 font-semibold text-left flex items-center justify-between shadow-2xs transition-all cursor-pointer group"
+          >
+            <span>${escapeHtml(name)}</span>
+            <span class="text-xs text-wine-600 group-hover:text-gold-400 font-medium">Ziehen →</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDevicePerson(name) {
+      if (revealedOnDevice.has(name)) return;
+      currentDeviceCandidate = name;
+      document.getElementById('device-confirm-name').textContent = name;
+      document.getElementById('device-select-panel').classList.add('hidden');
+      document.getElementById('device-confirm-panel').classList.remove('hidden');
+    }
+
+    function cancelDeviceSelection() {
+      currentDeviceCandidate = null;
+      document.getElementById('device-confirm-panel').classList.add('hidden');
+      document.getElementById('device-select-panel').classList.remove('hidden');
+    }
+
+    function revealDeviceResult() {
+      if (!currentDeviceCandidate) return;
+      const target = assignments[currentDeviceCandidate];
+      const budget = document.getElementById('budget-input').value.trim();
+      const dateStr = document.getElementById('date-input').value.trim();
+
+      document.getElementById('device-result-giver').textContent = currentDeviceCandidate;
+      document.getElementById('device-result-target').textContent = target;
+
+      const metaEl = document.getElementById('device-result-meta');
+      let metaHtml = '';
+      if (budget) metaHtml += `<span>💰 Budget: <strong>${escapeHtml(budget)}</strong></span>`;
+      if (dateStr) metaHtml += `<span>📅 Bescherung: <strong>${escapeHtml(dateStr)}</strong></span>`;
+      if (!budget && !dateStr) metaHtml = `<span>🤫 Psst – nicht verraten!</span>`;
+      metaEl.innerHTML = metaHtml;
+
+      document.getElementById('device-confirm-panel').classList.add('hidden');
+      document.getElementById('device-result-panel').classList.remove('hidden');
+    }
+
+    function hideAndNextDevice() {
+      if (currentDeviceCandidate) {
+        revealedOnDevice.add(currentDeviceCandidate);
+        currentDeviceCandidate = null;
+      }
+      document.getElementById('device-result-panel').classList.add('hidden');
+      document.getElementById('device-select-panel').classList.remove('hidden');
+      renderDeviceGrid();
+    }
+
+    // =========================================================================
+    // MODUS B: GEHEIME LINKS & NACHRICHTEN KOPIEREN
+    // =========================================================================
+    function isWebHosted() {
+      return location.protocol === 'http:' || location.protocol === 'https:';
+    }
+
+    function initLinksMode() {
+      copiedStatus.clear();
+      document.getElementById('view-mode-links').classList.remove('hidden');
+
+      const warningEl = document.getElementById('local-file-warning');
+      if (isWebHosted()) {
+        warningEl.classList.add('hidden');
+      } else {
+        warningEl.classList.remove('hidden');
+      }
+
+      renderLinksCards();
+    }
+
+    // Verschleierung (KEINE echte Verschlüsselung!): Die Daten werden mit einem
+    // festen Schlüssel per XOR vermischt und als URL-sicheres Base64 kodiert.
+    // So sieht man den Namen nicht versehentlich im Link oder in einer Vorschau.
+    // Ohne Server gibt es keinen geheimen Schlüssel – wer den Quellcode liest,
+    // kann einen Code also bewusst entschlüsseln.
+    const OBFUSCATION_KEY = new TextEncoder().encode('Wichteln-Familie-🎄-Psst');
+    const PAYLOAD_PREFIX = 'w1.';
+
+    function xorBytes(bytes) {
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) {
+        out[i] = bytes[i] ^ OBFUSCATION_KEY[i % OBFUSCATION_KEY.length] ^ ((i * 31) & 0xff);
+      }
+      return out;
+    }
+
+    function bytesToBase64Url(bytes) {
+      let binStr = '';
+      bytes.forEach(b => binStr += String.fromCharCode(b));
+      return btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlToBytes(str) {
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const binStr = atob(b64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      return bytes;
+    }
+
+    function encodeSecretPayload(payloadObj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+      return PAYLOAD_PREFIX + bytesToBase64Url(xorBytes(bytes));
+    }
+
+    function decodeSecretPayload(code) {
+      try {
+        let raw = String(code).trim();
+        // Falls jemand den ganzen Link statt nur den Code einfügt
+        const linkMatch = raw.match(/wichtel=([^&\s]+)/);
+        if (linkMatch) raw = decodeURIComponent(linkMatch[1]);
+
+        let bytes;
+        if (raw.startsWith(PAYLOAD_PREFIX)) {
+          bytes = xorBytes(base64UrlToBytes(raw.slice(PAYLOAD_PREFIX.length)));
+        } else {
+          // Abwärtskompatibel: alte Codes waren reines Base64
+          bytes = base64UrlToBytes(raw);
+        }
+        const obj = JSON.parse(new TextDecoder().decode(bytes));
+        if (!obj || typeof obj.g !== 'string' || typeof obj.t !== 'string') return null;
+        return obj;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildPersonalMessage(giver) {
+      const target = assignments[giver];
+      const budget = document.getElementById('budget-input').value.trim();
+      const dateStr = document.getElementById('date-input').value.trim();
+
+      const payload = { g: giver, t: target, b: budget, d: dateStr };
+      const encoded = encodeSecretPayload(payload);
+      const currentUrl = location.origin + location.pathname;
+
+      let msg = `🎄 *Familien-Wichteln* 🎄\nHallo ${giver}!\n\n`;
+
+      if (isWebHosted()) {
+        const secretUrl = `${currentUrl}#wichtel=${encodeURIComponent(encoded)}`;
+        msg += `Hier ist dein persönlicher, geheimer Wichtel-Link. Öffne ihn, wenn niemand zuschaut:\n👉 ${secretUrl}\n`;
+      } else {
+        // Niemals den Klarnamen in die Nachricht schreiben, damit auch der Versender nichts sieht!
+        msg += `Hier ist dein geheimer Wichtel-Code für das Familien-Wichteln:\n\n${encoded}\n\nÖffne die Wichtel-Seite und klicke ganz unten auf „Hier einlösen“, um dein Los aufzudecken!\n`;
+      }
+
+      if (budget) msg += `\n💰 Budget: ${budget}`;
+      if (dateStr) msg += `\n📅 Bescherung: ${dateStr}`;
+      msg += `\n\nPsst – streng geheim! 🤫✨`;
+
+      return msg;
+    }
+
+    function renderLinksCards() {
+      const container = document.getElementById('links-cards-container');
+      container.innerHTML = participants.map(name => {
+        const isCopied = copiedStatus.has(name);
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream-50 border border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-pine-900 text-gold-400 font-serif font-bold flex items-center justify-center shrink-0">
+                ${escapeHtml(Array.from(name)[0].toUpperCase())}
+              </div>
+              <div>
+                <div class="font-bold text-pine-900">${escapeHtml(name)}</div>
+                <div class="text-xs text-pine-800/60">
+                  ${isCopied ? '✓ Geheim-Nachricht wurde kopiert' : 'Partner ist verborgen'}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="copyMessageFor('${escapeAttrJs(name)}')"
+                class="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                  isCopied
+                    ? 'bg-pine-900 text-gold-400'
+                    : 'bg-wine-600 hover:bg-wine-700 text-white shadow-sm'
+                }"
+              >
+                <span>${isCopied ? '✓ Kopiert' : '📋 Nachricht kopieren'}</span>
+              </button>
+              <button
+                type="button"
+                onclick="shareWhatsAppFor('${escapeAttrJs(name)}')"
+                title="Direkt über WhatsApp teilen"
+                class="px-3.5 py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-pine-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>💬 WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function copyMessageFor(giver) {
+      const text = buildPersonalMessage(giver);
+      const ok = await copyTextToClipboard(text);
+      if (!ok) {
+        showToast('Kopieren hat nicht geklappt – bitte WhatsApp-Button nutzen.');
+        return;
+      }
+      copiedStatus.add(giver);
+      renderLinksCards();
+      showToast(`Geheime Nachricht für ${giver} kopiert!`);
+    }
+
+    function shareWhatsAppFor(giver) {
+      const text = buildPersonalMessage(giver);
+      copiedStatus.add(giver);
+      renderLinksCards();
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // --- Geheimen Link auswerten (Empfänger-Ansicht) ---
+    function showReceiverPayload(decoded) {
+      document.getElementById('view-setup').classList.add('hidden');
+      document.getElementById('view-mode-device').classList.add('hidden');
+      document.getElementById('view-mode-links').classList.add('hidden');
+      document.getElementById('view-code-decoder').classList.add('hidden');
+      document.getElementById('view-link-receiver').classList.remove('hidden');
+
+      document.getElementById('receiver-hidden-box').classList.remove('hidden');
+      document.getElementById('receiver-revealed-box').classList.add('hidden');
+
+      document.getElementById('receiver-giver-name').textContent = decoded.g;
+      document.getElementById('receiver-target-name').textContent = decoded.t;
+
+      const metaEl = document.getElementById('receiver-meta-info');
+      let metaHtml = '';
+      if (decoded.b) metaHtml += `<span>💰 Budget: <strong>${escapeHtml(decoded.b)}</strong></span>`;
+      if (decoded.d) metaHtml += `<span>📅 Bescherung: <strong>${escapeHtml(decoded.d)}</strong></span>`;
+      if (!decoded.b && !decoded.d) metaHtml = `<span>🤫 Streng geheim – viel Freude beim Schenken!</span>`;
+      metaEl.innerHTML = metaHtml;
+      window.scrollTo({ top: 0 });
+    }
+
+    function checkUrlForSecretPayload() {
+      const hash = window.location.hash;
+      if (!hash || !hash.includes('wichtel=')) return;
+
+      const match = hash.match(/wichtel=([^&]+)/);
+      if (!match) return;
+
+      const decoded = decodeSecretPayload(decodeURIComponent(match[1]));
+      if (!decoded) return;
+
+      showReceiverPayload(decoded);
+    }
+
+    function openManualDecoder() {
+      document.getElementById('view-setup').classList.add('hidden');
+      document.getElementById('view-mode-device').classList.add('hidden');
+      document.getElementById('view-mode-links').classList.add('hidden');
+      document.getElementById('view-link-receiver').classList.add('hidden');
+      document.getElementById('view-code-decoder').classList.remove('hidden');
+      document.getElementById('decoder-error').classList.add('hidden');
+      document.getElementById('secret-code-input').value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function decodeManualCode() {
+      const raw = document.getElementById('secret-code-input').value.trim();
+      const decoded = decodeSecretPayload(raw);
+      if (!decoded) {
+        document.getElementById('decoder-error').classList.remove('hidden');
+        return;
+      }
+      showReceiverPayload(decoded);
+    }
+
+    function revealReceiverTarget() {
+      document.getElementById('receiver-hidden-box').classList.add('hidden');
+      document.getElementById('receiver-revealed-box').classList.remove('hidden');
+    }
+
+    function exitReceiverMode() {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      document.getElementById('view-link-receiver').classList.add('hidden');
+      document.getElementById('view-code-decoder').classList.add('hidden');
+      document.getElementById('receiver-hidden-box').classList.remove('hidden');
+      document.getElementById('receiver-revealed-box').classList.add('hidden');
+      document.getElementById('view-setup').classList.remove('hidden');
+    }
+
+    // --- Zurück zur Einrichtung ---
+    function resetToSetup() {
+      document.getElementById('view-mode-device').classList.add('hidden');
+      document.getElementById('view-mode-links').classList.add('hidden');
+      document.getElementById('view-code-decoder').classList.add('hidden');
+      document.getElementById('view-setup').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Hilfsfunktionen (Zwischenablage, Meldungen, Escaping) ---
+    async function copyTextToClipboard(text) {
+      // Moderne Clipboard-API (funktioniert auf https und localhost)
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // Fallback unten versuchen
+        }
+      }
+      // Fallback für ältere Browser / file://
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        console.error('Kopieren fehlgeschlagen:', err);
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('setup-error-box');
+      document.getElementById('setup-error-text').textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('setup-error-box').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Für Werte in onclick="fn('...')": erst JS-, dann HTML-Escaping
+    function escapeAttrJs(str) {
+      return escapeHtml(escapeJs(str));
+    }
+  </script>
+</body>
+</html>
